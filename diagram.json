@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "author": "Automated Irrigation Controller",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 200,
+      "left": 200,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-soil-moisture",
+      "id": "moisture1",
+      "top": 40,
+      "left": 0,
+      "attrs": { "moisture": "20" }
+    },
+    {
+      "type": "wokwi-relay-module-5v",
+      "id": "relay1",
+      "top": 40,
+      "left": 420,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 40,
+      "left": 580,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 100,
+      "left": 580,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 40,
+      "left": 540,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 100,
+      "left": 540,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    ["moisture1:VCC",  "uno:5V",     "red",    []],
+    ["moisture1:GND",  "uno:GND.1",  "black",  []],
+    ["moisture1:AOUT", "uno:A0",     "yellow", []],
+
+    ["relay1:VCC",     "uno:5V",     "red",    []],
+    ["relay1:GND",     "uno:GND.2",  "black",  []],
+    ["relay1:IN",      "uno:7",      "orange", []],
+
+    ["uno:8",          "r1:1",       "green",  []],
+    ["r1:2",           "ledGreen:A", "green",  []],
+    ["ledGreen:C",     "uno:GND.3",  "black",  []],
+
+    ["uno:9",          "r2:1",       "blue",   []],
+    ["r2:2",           "ledRed:A",   "blue",   []],
+    ["ledRed:C",       "uno:GND.4",  "black",  []]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "newline": "lf"
+  }
+}
